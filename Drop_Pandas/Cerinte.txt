@@ -1,0 +1,98 @@
+1) Series de bază: creează un Series cu index personalizat; selectează prin etichete și poziții; describe().
+
+2) DataFrame din dict: construiește DF din dict de liste; reordonează coloane; adaugă coloană derivată.
+
+3) Încărcare CSV: citește un CSV mic cu dtype forțat pentru coloana ID (string); verifică dtypes și NA per coloană.
+
+4) Filtrare compusă: filtrează rânduri după condiții multiple numeric + text (str.contains, case-insensitive).
+
+5) Sort multi-cheie: sortează după două coloane cu ascending diferit; stabilește stable sort.
+
+6) Subset & copy: selectează subset cu .loc/.iloc; explică view vs copy; evită SettingWithCopyWarning.
+
+7) Imputare lipsuri: NaN numeric → mediană pe coloană; string → '(missing)'.
+
+8) Duplicate: detectează duplicate pe subset de coloane; elimină păstrând primul/ultimul; raportează numărul eliminat.
+
+9) GroupBy agregări: grupare pe o coloană; calculează count, mean, min, max pe numerică; reset_index().
+
+10) GroupBy custom: agregat custom (coef. variație = std/mean) cu tratament pentru mean=0.
+
+11) Pivot table: pivot_table(index='categorie', columns='an', values='vanzari', aggfunc='sum'); NaN → 0.
+
+12) Merge (join): alătură două tabele (left join); indicator=True pentru rânduri fără potrivire.
+
+13) One-hot encoding: pd.get_dummies pe coloană categorială (inclusiv NaN); concat cu originalul.
+
+14) Date-time parse: pd.to_datetime pe coloană; extrage an, lună, zi, zi_săptămânii.
+
+15) Resample: serie zilnică → lunar (sum și mean); forward-fill pentru lipsuri; compară sum vs mean.
+
+16) Rolling window: media mobilă pe 7 zile pentru o coloană; adaugă ca nouă coloană.
+
+17) Apply pe rânduri: calculează scor total din mai multe coloane cu .apply(axis=1); compară cu vectorizare.
+
+18) Categoriale: convertește o coloană frecvent repetată la 'category'; compară memory_usage înainte/după.
+
+19) Export CSV/Parquet: salvează fără index CSV; salvează Parquet (dacă pyarrow/fastparquet); compară dimensiuni.
+
+20) Schemă simplă: definește dict col→(dtype, nullable) și validează DataFrame-ul; raportează abateri.
+
+21) Stack/Unstack: transformă un MultiIndex DF din wide în long și invers; verifică indexurile după operații.
+
+22) Melt: din format wide în long cu pd.melt; recuperează apoi cu pivot.
+
+23) merge_asof: îmbină serii pe time-key apropiate; setează toleranță și direcție (backward/forward).
+
+24) merge_ordered: ordonează și combină două tabele pe o cheie comună; umple lipsuri cu method='ffill'.
+
+25) Window ponderată: calculează media mobilă ponderată custom (folosind rolling.apply).
+
+26) Outliers: identifică outliers pe coloană numerică cu IQR; marchează într-o coloană booleană.
+
+27) Quantile groupby: calculează cuantile per grup; construiește un tabel rezumat.
+
+28) Time zone: parsează datetime cu tz; convertește între fusuri orare; normalizează la miezul nopții.
+
+29) Shift & diff: calculează diferențe între rânduri succesive pe o coloană; folosește shift pentru a crea features.
+
+30) Rank: calculează rank pe o coloană (ascending/descending, method='dense'); gestionează tie-uri.
+
+31) Sample: extrage eșantioane aleatoare de rânduri (frac, n) cu seed fix; fără înlocuire.
+
+32) Cut & qcut: categorizează o coloană numerică în intervale egale (cut) și în cuantile (qcut).
+
+33) Eval & query: folosește .eval și .query pentru filtrări/coloane derivate; compară cu exprimări clasice.
+
+34) String methods: curăță o coloană text (strip, lower, replace, extract regex); numără apariții cheie.
+
+35) Value counts normalizat: calculează distribuția relativă a unei coloane categoriale.
+
+36) Crosstab: creează o matrice de contingență între două categorii; normalizează pe rânduri/coloane.
+
+37) MultiIndex avansat: creează MultiIndex din coloane; selectează cu .loc pe niveluri; sortează indexul.
+
+38) Join pe index: setează index pe cheie; fă join între două DataFrame-uri pe index.
+
+39) Gap detect: într-o serie temporală, găsește intervalele lipsă mai mari decât o toleranță; listează-le.
+
+40) Expanding: calculează media cumulativă și deviația standard cumulativă pe o serie; interpretează.
+
+41) Reshape 3D: lucrează cu panel-like (stochează 3 dimensiuni ca MultiIndex); extrage o „felie” 2D.
+
+42) GroupBy transform: calculează scor normalizat per grup (x-mean_group)/std_group prin .transform.
+
+43) Window pe grupuri: aplicații rolling per grup folosind GroupBy.rolling; agregă rezultatul.
+
+44) Read Excel: încarcă un fișier Excel cu mai multe foi; concatenează foile relevante vertical.
+
+45) To Excel multi-sheet: scrie mai multe DataFrame-uri în foi diferite; controlează dtypes.
+
+46) Nullable dtypes: convertește la dtype nullable (Int64, boolean, string); explică diferența față de tipurile clasice.
+
+47) Aranjare coloane: mută o coloană la început/sfârșit; redenumește mai multe coloane în serie.
+
+48) Deduplicare aproape: identifică duplicate pe cheia text ignorând diacritice/majuscule; curăță înainte de deduplicare.
+
+49) Performance: compară .apply pe rânduri vs vectorizare vs numexpr (.eval) pentru o formulă complexă.
+

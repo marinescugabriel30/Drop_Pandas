@@ -1,0 +1,140 @@
+# 1. pd.Series(data, index=...) → creează un Series cu index personalizat
+# .loc[label], .iloc[pos] → selectează prin etichetă sau poziție
+# .describe() → statistici sumare (count, mean, std, etc.)
+
+# 2. pd.DataFrame(dict) → construiește din dict de liste
+# df[cols] → reordonează coloane
+# df['noua'] = ... → adaugă coloană derivată
+
+# 3. pd.read_csv('fisier.csv', dtype={'ID': str}) → citește CSV cu tip forțat
+# df.dtypes → tipuri de date
+# df.isna().sum() → număr de valori lipsă per coloană
+
+# 4. df[(cond1) & (cond2)] → filtrare compusă
+# df['col'].str.contains('text', case=False, na=False) → căutare text insensibil la majuscule
+
+# 5. df.sort_values(by=['col1', 'col2'], ascending=[True, False], kind='stable') → sortare multi-cheie
+
+# 6. df.loc[cond], df.iloc[rows, cols] → selecție
+# df.copy() → evită SettingWithCopyWarning (view vs copy)
+
+# 7. df['num'].fillna(df['num'].median()) → imputare numerică
+# df['text'].fillna('(missing)') → imputare text
+
+# 8. df.duplicated(subset=['col1', 'col2'], keep='first') → detectare duplicate
+# df.drop_duplicates(subset=..., keep='last') → eliminare
+# df.shape[0] → număr rânduri
+
+# 9. df.groupby('grup').agg({'num': ['count', 'mean', 'min', 'max']}).reset_index() → agregări
+
+# 10. df.groupby('grup')['num'].agg(lambda x: x.std()/x.mean if x.mean()!=0 else 0) → coef. variație
+
+# 11. pd.pivot_table(df, index='categorie', columns='an', values='vanzari', aggfunc='sum').fillna(0) → pivot
+
+# 12. pd.merge(df1, df2, how='left', on='cheie', indicator=True) → join cu indicator
+
+# 13. pd.get_dummies(df['col'], dummy_na=True) → one-hot encoding
+# pd.concat([df, dummies], axis=1) → alipire
+
+# 14. pd.to_datetime(df['data']) → conversie
+# .dt.year, .dt.month, .dt.day, .dt.dayofweek → extragere componente
+
+# 15. df.resample('M').sum()/mean() → agregare lunară
+# .ffill() → completare lipsuri
+
+# 16. df['media'] = df['val'].rolling(window=7).mean() → medie mobilă
+
+# 17. df.apply(lambda row: ..., axis=1) → calcul pe rânduri
+# df['total'] = df['a'] + df['b'] → vectorizare
+
+# 18. df['col'].astype('category') → conversie
+# df.memory_usage(deep=True) → comparație memorie
+
+# 19. df.to_csv('fisier.csv', index=False) → export CSV
+# df.to_parquet('fisier.parquet') → export Parquet
+
+# 20. schema = {'col': ('int64', True)} → definire
+# df.dtypes, df.isna() → validare
+
+# 21. df.stack(), df.unstack() → transformări wide/long
+# df.index → verificare
+
+# 22. pd.melt(df, id_vars=[...], value_vars=[...]) → wide → long
+# df.pivot(index=..., columns=..., values=...) → long → wide
+
+# 23. pd.merge_asof(df1, df2, on='timp', tolerance=pd.Timedelta('5min'), direction='backward') → îmbinare temporală
+
+# 24. pd.merge_ordered(df1, df2, on='cheie', fill_method='ffill') → îmbinare ordonată
+
+# 25. df['val'].rolling(window=3).apply(lambda x: np.average(x, weights=[0.1, 0.3, 0.6])) → medie ponderată
+
+# 26. q1, q3 = df['num'].quantile([0.25, 0.75])
+# iqr = q3 - q1
+# df['outlier'] = (df['num'] < q1 - 1.5*iqr) | (df['num'] > q3 + 1.5*iqr) → marcare outliers
+
+# 27. df.groupby('grup')['num'].quantile([0.25, 0.5, 0.75]).unstack() → cuantile per grup
+
+# 28. pd.to_datetime(df['data'], utc=True) → parse cu tz
+# .dt.tz_convert('Europe/Bucharest') → conversie
+# .dt.normalize() → miezul nopții
+
+# 29. df['prev'] = df['val'].shift(1)
+# df['diff'] = df['val'].diff() → diferențe succesive
+
+# 30. df['rank'] = df['val'].rank(ascending=False, method='dense') → rang cu tie-uri
+
+# 31. df.sample(frac=0.1, random_state=42, replace=False) → eșantionare
+
+# 32. pd.cut(df['num'], bins=5) → intervale egale
+# pd.qcut(df['num'], q=4) → cuantile
+
+# 33. df.eval('total = a + b') → coloană derivată
+# df.query('total > 100') → filtrare
+
+# 34. df['text'].str.strip().str.lower().str.replace('!', '').str.extract(r'^(\w+)') → curățare
+# df['text'].str.contains('cuvant').sum() → numărare apariții
+
+# 35. df['col'].value_counts(normalize=True) → distribuție relativă
+
+# 36. pd.crosstab(df['A'], df['B'], normalize='index') → matrice contingență
+
+# 37. df.set_index(['A', 'B']).sort_index() → MultiIndex
+# df.loc[('A', 2023)] → selecție pe niveluri
+
+# 38. df1.set_index('ID').join(df2.set_index('ID'), how='left') → join pe index
+
+# 39. df['delta'] = df['timp'].diff()
+# df[df['delta'] > pd.Timedelta(minutes=10)] → detectare gap
+
+# 40. df['media'] = df['val'].expanding().mean()
+# df['std'] = df['val'].expanding().std() → statistici cumulative
+
+# 41. pd.MultiIndex.from_product([...]) → index 3D
+# df.loc['entitate'], df.xs(an, level='An') → felii 2D
+
+# 42. df.groupby('grup')['x'].transform(lambda x: (x - x.mean()) / x.std()) → scor normalizat
+
+# 43. df.groupby('grup')['val'].rolling(window=2).mean().reset_index(level=0, drop=True) → rolling pe grupuri
+
+# 44. pd.ExcelFile('fisier.xlsx').sheet_names → listare foi
+# pd.read_excel(..., sheet_name=...) → citire
+# pd.concat([...]) → unificare
+
+# 45. pd.ExcelWriter('fisier.xlsx', engine='xlsxwriter') → scriere
+# df.to_excel(writer, sheet_name='nume', index=False) → salvare
+# df.astype({'col': 'Int64'}) → control dtypes
+
+# 46. df.astype({'int': 'Int64', 'bool': 'boolean', 'text': 'string'}) → nullable dtypes
+# pd.NA → marker lipsă compatibil
+
+# 47. df[['col'] + [c for c in df.columns if c != 'col']] → mutare la început
+# df[[c for c in df.columns if c != 'col'] + ['col']] → mutare la sfârșit
+# df.rename(columns={'vechi': 'nou'}) → redenumire
+# df.rename(columns=lambda x: f'prefix_{x}') → redenumire programatică
+
+# 48. unicodedata.normalize('NFKD', text) → eliminare diacritice
+# ''.join(c for c in text if not unicodedata.combining(c)) → curățare
+# df.drop_duplicates(subset='cheie') → deduplicare
+
+# 49. df.apply(lambda row: ..., axis=1) → lent, pe rânduri
+# (df['x
